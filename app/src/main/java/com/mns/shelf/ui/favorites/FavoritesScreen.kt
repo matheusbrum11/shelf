@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,7 +37,7 @@ fun FavoritesScreen(
         topBar = {
             MnsTopBar(
                 title = stringResource(R.string.favorites_title),
-                subtitle = if (count > 0) stringResource(R.string.favorites_count, count) else null,
+                subtitle = if (count > 0) pluralStringResource(R.plurals.favorites_count, count, count) else null,
             )
         },
     ) { padding ->

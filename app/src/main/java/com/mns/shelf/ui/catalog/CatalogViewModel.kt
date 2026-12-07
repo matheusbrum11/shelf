@@ -89,7 +89,7 @@ class CatalogViewModel @Inject constructor(
     private fun reduce(products: List<Product>, filters: Filters, sync: SyncState): CatalogUiState {
         val visible = filterCatalog(products, filters.query, filters.category)
         val content = when {
-            products.isEmpty() && sync.error != null -> CatalogContent.Failure(sync.error)
+            products.isEmpty() && (sync.error != null) -> CatalogContent.Failure(sync.error)
             products.isEmpty() && !sync.completedOnce -> CatalogContent.Loading
             visible.isEmpty() -> CatalogContent.Empty
             else -> CatalogContent.Items(visible)

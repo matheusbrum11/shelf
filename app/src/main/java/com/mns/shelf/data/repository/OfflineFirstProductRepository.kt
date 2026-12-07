@@ -1,5 +1,8 @@
 package com.mns.shelf.data.repository
 
+import com.mns.shelf.core.observability.LogLevel
+import com.mns.shelf.core.observability.Logger
+import com.mns.shelf.core.observability.warn
 import com.mns.shelf.data.local.ProductDao
 import com.mns.shelf.data.local.StockChange
 import com.mns.shelf.data.local.StockMovementEntity
@@ -28,6 +31,7 @@ class OfflineFirstProductRepository @Inject constructor(
     private val api: ProductApi,
     private val dao: ProductDao,
     @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    private val logger: Logger,
 ) : ProductRepository {
 
     override fun observeProducts(): Flow<List<Product>> =
@@ -44,17 +48,18 @@ class OfflineFirstProductRepository @Inject constructor(
             val now = System.currentTimeMillis()
             val products = api.getProducts().products.map { it.toEntity(now) }
             dao.replaceRemote(products)
+            logger.event("catalog_synced", mapOf("products" to products.size))
             RefreshResult.Success
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: IOException) {
-            RefreshResult.Failure(AppError.NETWORK)
+            failure(AppError.NETWORK, exception)
         } catch (exception: HttpException) {
-            RefreshResult.Failure(AppError.SERVER)
+            failure(AppError.SERVER, exception)
         } catch (exception: SerializationException) {
-            RefreshResult.Failure(AppError.SERVER)
+            failure(AppError.SERVER, exception)
         } catch (exception: Exception) {
-            RefreshResult.Failure(AppError.UNKNOWN)
+            failure(AppError.UNKNOWN, exception)
         }
     }
 
@@ -68,6 +73,7 @@ class OfflineFirstProductRepository @Inject constructor(
     override suspend fun createProduct(draft: ProductDraft): String = withContext(ioDispatcher) {
         val id = "local-${UUID.randomUUID()}"
         dao.insertProduct(draft.toEntity(id, System.currentTimeMillis()))
+        logger.event("product_created", mapOf("id" to id, "category" to draft.category))
         id
     }
 
@@ -79,13 +85,29 @@ class OfflineFirstProductRepository @Inject constructor(
                 createdAt = System.currentTimeMillis(),
             )
             when (val change = dao.applyMovement(movement)) {
-                is StockChange.Applied -> StockAdjustmentResult.Success(change.stock)
-                is StockChange.Insufficient -> StockAdjustmentResult.InsufficientStock(change.available)
-                StockChange.Missing -> StockAdjustmentResult.NotFound
+                is StockChange.Applied -> {
+                    logger.event("stock_adjusted", mapOf("id" to productId, "delta" to delta, "stock" to change.stock))
+                    StockAdjustmentResult.Success(change.stock)
+                }
+                is StockChange.Insufficient -> {
+                    logger.warn(TAG, "Rejected movement $delta for $productId, only ${change.available} available")
+                    StockAdjustmentResult.InsufficientStock(change.available)
+                }
+                StockChange.Missing -> {
+                    logger.warn(TAG, "Stock movement for unknown product $productId")
+                    StockAdjustmentResult.NotFound
+                }
             }
         }
 
+    private fun failure(error: AppError, exception: Exception): RefreshResult {
+        val level = if (error == AppError.NETWORK) LogLevel.WARN else LogLevel.ERROR
+        logger.log(level, TAG, "Catalog sync failed with $error", exception)
+        return RefreshResult.Failure(error)
+    }
+
     private companion object {
+        const val TAG = "ProductRepository"
         const val MOVEMENTS_LIMIT = 8
     }
 }

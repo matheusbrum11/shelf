@@ -1,1 +1,0 @@
-com.mns.shelf.designsystem

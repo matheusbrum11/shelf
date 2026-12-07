@@ -56,6 +56,7 @@ import com.mns.shelf.designsystem.text.CountUpCurrency
 import com.mns.shelf.domain.model.Product
 import com.mns.shelf.domain.model.StockMovement
 import com.mns.shelf.ui.components.StockTag
+import com.mns.shelf.ui.components.categoryLabel
 import com.mns.shelf.ui.components.productSharedKey
 import com.mns.shelf.ui.components.sharedBounds
 import com.mns.shelf.ui.components.sharedElement
@@ -74,7 +75,7 @@ fun ProductDetailScreen(
         viewModel.events.collect { event ->
             when (event) {
                 is ProductDetailEvent.InsufficientStock -> snackbarHostState.showSnackbar(
-                    context.getString(R.string.inventory_insufficient, event.available),
+                    context.resources.getQuantityString(R.plurals.inventory_insufficient, event.available, event.available),
                 )
             }
         }
@@ -159,7 +160,7 @@ private fun ProductDetailContent(
             verticalArrangement = Arrangement.spacedBy(spacing.sm),
         ) {
             MnsText(
-                text = product.category.uppercase(),
+                text = categoryLabel(product.category).uppercase(),
                 style = MnsTheme.typography.overline,
                 color = MnsTheme.colors.textSecondary,
             )
@@ -193,7 +194,7 @@ private fun ProductDetailContent(
         ) {
             MnsHeading(text = stringResource(R.string.product_about), level = MnsHeadingLevel.H3)
             MnsText(
-                text = product.description.ifBlank { "—" },
+                text = product.description.ifBlank { stringResource(R.string.product_no_description) },
                 style = MnsTheme.typography.bodyLarge,
                 color = MnsTheme.colors.textSecondary,
             )

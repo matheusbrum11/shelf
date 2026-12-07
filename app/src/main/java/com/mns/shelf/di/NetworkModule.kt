@@ -2,6 +2,8 @@ package com.mns.shelf.di
 
 import android.content.Context
 import com.mns.shelf.BuildConfig
+import com.mns.shelf.core.observability.Logger
+import com.mns.shelf.core.observability.ObservabilityInterceptor
 import com.mns.shelf.data.remote.LocalApiInterceptor
 import com.mns.shelf.data.remote.NetworkSimulator
 import com.mns.shelf.data.remote.ProductApi
@@ -13,7 +15,6 @@ import dagger.hilt.components.SingletonComponent
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
@@ -35,13 +36,12 @@ object NetworkModule {
     fun provideOkHttpClient(
         @ApplicationContext context: Context,
         simulator: NetworkSimulator,
+        logger: Logger,
     ): OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
         .apply {
-            if (BuildConfig.DEBUG) {
-                addInterceptor(HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BASIC))
-            }
+            addInterceptor(ObservabilityInterceptor(logger))
             if (BuildConfig.USE_LOCAL_API) {
                 addInterceptor(LocalApiInterceptor(context.assets, simulator))
             }

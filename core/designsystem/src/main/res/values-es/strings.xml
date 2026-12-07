@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shelf_state_on">Activado</string>
+    <string name="shelf_state_off">Desactivado</string>
+    <string name="shelf_preview_title">Selección fresca de hoy</string>
+    <string name="shelf_preview_tagline">Desliza para actualizar</string>
+    <string name="shelf_preview_favorite">Favorito</string>
+</resources>

@@ -7,14 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -28,14 +26,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mns.designsystem.component.action.MnsButton
-import com.mns.designsystem.component.action.MnsButtonSize
 import com.mns.designsystem.component.input.MnsChip
 import com.mns.designsystem.component.input.MnsCurrencyField
 import com.mns.designsystem.component.input.MnsStepper
@@ -49,14 +46,17 @@ import com.mns.designsystem.component.text.MnsText
 import com.mns.designsystem.theme.MnsTheme
 import com.mns.shelf.R
 import com.mns.shelf.designsystem.component.EmojiTile
+import com.mns.shelf.designsystem.component.KeyboardStickyButton
 import com.mns.shelf.designsystem.component.toColorOr
 import com.mns.shelf.designsystem.motion.bounceClick
+import com.mns.shelf.designsystem.motion.keepVisibleWhenFocused
 import com.mns.shelf.designsystem.motion.rememberStaggerState
 import com.mns.shelf.designsystem.motion.shake
 import com.mns.shelf.designsystem.motion.staggeredEntrance
 import com.mns.shelf.domain.model.FieldError
 import com.mns.shelf.domain.model.ProductDraft
 import com.mns.shelf.domain.usecase.ValidateProductDraftUseCase
+import com.mns.shelf.ui.components.categoryLabel
 
 private data class EmojiOption(val emoji: String, val tintHex: String)
 
@@ -82,50 +82,29 @@ fun ProductFormScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel) {
-        viewModel.events.collect { event ->
-            when (event) {
-                is ProductFormEvent.Saved -> onSaved(event.productId)
-            }
-        }
+        viewModel.events.collect { if (it is ProductFormEvent.Saved) onSaved(it.productId) }
     }
 
     MnsScaffold(
-        topBar = {
-            MnsTopBar(
-                title = stringResource(R.string.form_title),
-                onNavigateBack = onBack,
+        topBar = { MnsTopBar(title = stringResource(R.string.form_title), onNavigateBack = onBack) },
+        bottomBar = {
+            KeyboardStickyButton(
+                text = stringResource(R.string.form_save),
+                onClick = viewModel::onSave,
+                loading = state.isSaving,
+                leadingIcon = Icons.Filled.Check,
             )
         },
     ) { padding ->
-        ProductFormContent(
-            state = state,
-            name = viewModel.name,
-            description = viewModel.description,
-            contentPadding = padding,
-            onNameChange = viewModel::onNameChange,
-            onDescriptionChange = viewModel::onDescriptionChange,
-            onCategorySelect = viewModel::onCategorySelect,
-            onPriceChange = viewModel::onPriceChange,
-            onStockChange = viewModel::onStockChange,
-            onEmojiSelect = viewModel::onEmojiSelect,
-            onSave = viewModel::onSave,
-        )
+        ProductFormContent(viewModel, state, padding)
     }
 }
 
 @Composable
 private fun ProductFormContent(
+    viewModel: ProductFormViewModel,
     state: ProductFormUiState,
-    name: String,
-    description: String,
-    contentPadding: PaddingValues,
-    onNameChange: (String) -> Unit,
-    onDescriptionChange: (String) -> Unit,
-    onCategorySelect: (String) -> Unit,
-    onPriceChange: (Long) -> Unit,
-    onStockChange: (Int) -> Unit,
-    onEmojiSelect: (String, String) -> Unit,
-    onSave: () -> Unit,
+    padding: PaddingValues,
 ) {
     val stagger = rememberStaggerState()
     val spacing = MnsTheme.spacing
@@ -135,10 +114,10 @@ private fun ProductFormContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(contentPadding)
-            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(padding)
+            .consumeWindowInsets(padding)
             .imePadding()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = spacing.screenHorizontal, vertical = spacing.base),
         verticalArrangement = Arrangement.spacedBy(spacing.lg),
     ) {
@@ -153,7 +132,7 @@ private fun ProductFormContent(
                     EmojiOptionTile(
                         option = option,
                         selected = option.emoji == draft.emoji,
-                        onClick = { onEmojiSelect(option.emoji, option.tintHex) },
+                        onClick = { viewModel.onEmojiSelect(option.emoji, option.tintHex) },
                     )
                 }
             }
@@ -166,22 +145,22 @@ private fun ProductFormContent(
             verticalArrangement = Arrangement.spacedBy(spacing.base),
         ) {
             MnsTextField(
-                value = name,
-                onValueChange = onNameChange,
+                value = viewModel.name,
+                onValueChange = viewModel::onNameChange,
                 label = stringResource(R.string.form_name),
                 placeholder = stringResource(R.string.form_name_placeholder),
                 errorMessage = errors?.name?.message(R.string.form_name),
                 maxLength = ValidateProductDraftUseCase.NAME_MAX_LENGTH,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().keepVisibleWhenFocused(),
             )
 
             FormSection(title = stringResource(R.string.form_category)) {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
                     items(state.categories, key = { it }) { category ->
                         MnsChip(
-                            label = category,
+                            label = categoryLabel(category),
                             selected = category == draft.category,
-                            onClick = { onCategorySelect(category) },
+                            onClick = { viewModel.onCategorySelect(category) },
                         )
                     }
                 }
@@ -190,40 +169,30 @@ private fun ProductFormContent(
 
             MnsCurrencyField(
                 cents = draft.priceCents,
-                onCentsChange = onPriceChange,
+                onCentsChange = viewModel::onPriceChange,
                 label = stringResource(R.string.form_price),
                 errorMessage = errors?.price?.message(R.string.form_price),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().keepVisibleWhenFocused(),
             )
 
             MnsStepper(
                 value = draft.stock,
-                onValueChange = onStockChange,
+                onValueChange = viewModel::onStockChange,
                 range = 0..ValidateProductDraftUseCase.MAX_STOCK,
                 label = stringResource(R.string.form_initial_stock),
             )
 
             MnsTextField(
-                value = description,
-                onValueChange = onDescriptionChange,
+                value = viewModel.description,
+                onValueChange = viewModel::onDescriptionChange,
                 label = stringResource(R.string.form_description),
                 placeholder = stringResource(R.string.form_description_placeholder),
                 errorMessage = errors?.description?.message(R.string.form_description),
                 singleLine = false,
                 maxLength = ValidateProductDraftUseCase.DESCRIPTION_MAX_LENGTH,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().keepVisibleWhenFocused(),
             )
         }
-
-        MnsButton(
-            text = stringResource(R.string.form_save),
-            onClick = onSave,
-            loading = state.isSaving,
-            leadingIcon = Icons.Filled.Check,
-            size = MnsButtonSize.LARGE,
-            fillMaxWidth = true,
-            modifier = Modifier.staggeredEntrance(stagger, "save", 3),
-        )
     }
 }
 
@@ -246,7 +215,7 @@ private fun ProductPreview(draft: ProductDraft, modifier: Modifier = Modifier) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 MnsText(
-                    text = draft.category ?: stringResource(R.string.form_preview_category),
+                    text = draft.category?.let { categoryLabel(it) } ?: stringResource(R.string.form_preview_category),
                     style = MnsTheme.typography.bodySmall,
                     color = colors.textSecondary,
                 )
@@ -310,7 +279,11 @@ private fun ErrorText(text: String) {
 @Composable
 private fun FieldError.message(fieldLabel: Int): String = when (this) {
     FieldError.REQUIRED -> stringResource(R.string.form_error_required, stringResource(fieldLabel))
-    FieldError.TOO_SHORT -> stringResource(R.string.form_error_too_short, ValidateProductDraftUseCase.NAME_MIN_LENGTH)
+    FieldError.TOO_SHORT -> pluralStringResource(
+        R.plurals.form_error_too_short,
+        ValidateProductDraftUseCase.NAME_MIN_LENGTH,
+        ValidateProductDraftUseCase.NAME_MIN_LENGTH,
+    )
     FieldError.TOO_LONG -> stringResource(R.string.form_error_too_long)
     FieldError.MUST_BE_POSITIVE -> stringResource(R.string.form_error_positive)
 }

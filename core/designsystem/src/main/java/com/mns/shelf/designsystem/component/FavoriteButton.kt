@@ -17,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mns.designsystem.component.media.MnsIcon
 import com.mns.designsystem.theme.MnsTheme
+import com.mns.shelf.designsystem.R
 import com.mns.shelf.designsystem.effect.sparkBurst
 import com.mns.shelf.designsystem.motion.bounceClick
 
@@ -38,6 +40,8 @@ fun FavoriteButton(
     size: Dp = 44.dp,
 ) {
     var burst by remember { mutableIntStateOf(0) }
+    val stateOn = stringResource(R.string.shelf_state_on)
+    val stateOff = stringResource(R.string.shelf_state_off)
     val scale = remember { Animatable(1f) }
     val tint by animateColorAsState(
         targetValue = if (isFavorite) MnsTheme.colors.danger else MnsTheme.colors.textSecondary,
@@ -67,7 +71,7 @@ fun FavoriteButton(
             .semantics {
                 role = Role.Switch
                 this.contentDescription = contentDescription
-                stateDescription = if (isFavorite) "On" else "Off"
+                stateDescription = if (isFavorite) stateOn else stateOff
             },
         contentAlignment = Alignment.Center,
     ) {

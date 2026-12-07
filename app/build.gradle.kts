@@ -21,6 +21,7 @@ android {
         versionName = "1.0.0"
         buildConfigField("String", "API_BASE_URL", "\"https://api.shelf.local/\"")
         buildConfigField("boolean", "USE_LOCAL_API", "true")
+        buildConfigField("String", "SENTRY_DSN", "\"${providers.gradleProperty("shelf.sentryDsn").getOrElse("")}\"")
     }
 
     buildTypes {
@@ -81,9 +82,10 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.kotlinx.serialization)
     implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
+
+    releaseImplementation(libs.sentry.android)
 
     testImplementation(libs.junit)
     testImplementation(libs.truth)

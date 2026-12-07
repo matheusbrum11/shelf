@@ -96,8 +96,7 @@ fun ShelfApp(favoritesCount: Int) {
             ShelfBottomBar(
                 selected = current ?: TopLevelDestination.CATALOG,
                 favoritesCount = favoritesCount,
-                onSelect = { navController.navigateTopLevel(it) },
-            )
+            ) { navController.navigateTopLevel(it) }
         }
     }
 }

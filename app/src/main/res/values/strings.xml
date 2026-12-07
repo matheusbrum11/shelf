@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Shelf</string>
-
+    <string name="app_name" translatable="false">Shelf</string>
     <string name="nav_catalog">Catalog</string>
     <string name="nav_favorites">Favorites</string>
     <string name="nav_settings">Settings</string>
-
     <string name="catalog_greeting">Fresh picks, synced for you</string>
     <string name="catalog_tagline">Offline-first catalog · pull to refresh</string>
     <string name="catalog_search_placeholder">Search products</string>
@@ -15,21 +13,23 @@
     <string name="catalog_offline_message">Showing products saved on this device.</string>
     <string name="catalog_retry">Try again</string>
     <string name="catalog_error_title">Could not load products</string>
-
+    <string name="catalog_new_product">New product</string>
     <string name="product_favorite">Favorite %1$s</string>
-    <string name="product_in_stock">%1$d in stock</string>
-    <string name="product_low_stock">Only %1$d left</string>
     <string name="product_out_of_stock">Out of stock</string>
     <string name="product_add_favorite">Add to favorites</string>
     <string name="product_remove_favorite">Remove from favorites</string>
     <string name="product_not_found">This product is no longer available.</string>
     <string name="product_about">About this product</string>
-
+    <string name="product_no_description">No description yet.</string>
+    <string name="product_local">Local</string>
+    <string name="category_bakery">Bakery</string>
+    <string name="category_dairy">Dairy</string>
+    <string name="category_drinks">Drinks</string>
+    <string name="category_produce">Produce</string>
+    <string name="category_snacks">Snacks</string>
     <string name="favorites_title">Favorites</string>
-    <string name="favorites_count">%1$d saved items</string>
     <string name="favorites_empty_title">No favorites yet</string>
     <string name="favorites_empty_description">Tap the heart on any product to keep it here, even offline.</string>
-
     <string name="settings_title">Settings</string>
     <string name="settings_palette">Theme palette</string>
     <string name="settings_palette_indigo">Indigo</string>
@@ -39,20 +39,17 @@
     <string name="settings_mode_system">System</string>
     <string name="settings_mode_light">Light</string>
     <string name="settings_mode_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_description">The app follows the language chosen for it in the device settings, without changing the rest of the system.</string>
+    <string name="settings_language_open">Open app language settings</string>
     <string name="settings_developer">Developer</string>
     <string name="settings_simulate_offline">Simulate offline</string>
     <string name="settings_simulate_offline_description">Every request fails with a network error so you can see the cache and error states.</string>
     <string name="settings_stack">Stack</string>
-    <string name="settings_stack_description">Compose · MVVM · Hilt · Room · DataStore · Retrofit · Flow · MNS Design System</string>
-
+    <string name="settings_stack_description" translatable="false">Compose · MVVM · Hilt · Room · DataStore · Retrofit · Flow · MNS Design System</string>
     <string name="error_network">No connection. Check your network and try again.</string>
     <string name="error_server">The server returned an unexpected response.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
-    <string name="action_back">Back</string>
-
-    <string name="catalog_new_product">New product</string>
-    <string name="product_local">Local</string>
-
     <string name="form_title">New product</string>
     <string name="form_icon">Icon</string>
     <string name="form_name">Name</string>
@@ -66,10 +63,8 @@
     <string name="form_preview_name">Product name</string>
     <string name="form_preview_category">No category yet</string>
     <string name="form_error_required">%1$s is required</string>
-    <string name="form_error_too_short">Use at least %1$d characters</string>
     <string name="form_error_too_long">This text is too long</string>
     <string name="form_error_positive">Price must be greater than zero</string>
-
     <string name="inventory_title">Inventory</string>
     <string name="inventory_units">units</string>
     <string name="inventory_remove_one">Remove one unit</string>
@@ -79,5 +74,25 @@
     <string name="inventory_history_empty">No movements yet</string>
     <string name="inventory_entry">Stock in</string>
     <string name="inventory_exit">Stock out</string>
-    <string name="inventory_insufficient">Only %1$d units available</string>
+    <string name="inventory_delta" translatable="false">%1$+d</string>
+    <plurals name="product_in_stock">
+        <item quantity="one">%1$d in stock</item>
+        <item quantity="other">%1$d in stock</item>
+    </plurals>
+    <plurals name="product_low_stock">
+        <item quantity="one">Only %1$d left</item>
+        <item quantity="other">Only %1$d left</item>
+    </plurals>
+    <plurals name="favorites_count">
+        <item quantity="one">%1$d saved item</item>
+        <item quantity="other">%1$d saved items</item>
+    </plurals>
+    <plurals name="inventory_insufficient">
+        <item quantity="one">Only %1$d unit available</item>
+        <item quantity="other">Only %1$d units available</item>
+    </plurals>
+    <plurals name="form_error_too_short">
+        <item quantity="one">Use at least %1$d character</item>
+        <item quantity="other">Use at least %1$d characters</item>
+    </plurals>
 </resources>

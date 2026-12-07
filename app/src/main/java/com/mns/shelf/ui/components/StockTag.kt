@@ -2,6 +2,7 @@ package com.mns.shelf.ui.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.mns.designsystem.component.status.MnsTag
 import com.mns.designsystem.token.MnsStatus
@@ -17,12 +18,12 @@ fun StockTag(product: Product, modifier: Modifier = Modifier) {
             modifier = modifier,
         )
         product.isLowStock -> MnsTag(
-            text = stringResource(R.string.product_low_stock, product.stock),
+            text = pluralStringResource(R.plurals.product_low_stock, product.stock, product.stock),
             status = MnsStatus.WARNING,
             modifier = modifier,
         )
         else -> MnsTag(
-            text = stringResource(R.string.product_in_stock, product.stock),
+            text = pluralStringResource(R.plurals.product_in_stock, product.stock, product.stock),
             status = MnsStatus.SUCCESS,
             modifier = modifier,
         )

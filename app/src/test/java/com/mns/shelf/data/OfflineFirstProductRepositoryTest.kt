@@ -4,6 +4,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
+import com.mns.shelf.core.observability.LogLevel
 import com.mns.shelf.data.local.ShelfDatabase
 import com.mns.shelf.data.remote.ProductApi
 import com.mns.shelf.data.repository.OfflineFirstProductRepository
@@ -11,6 +12,7 @@ import com.mns.shelf.domain.model.AppError
 import com.mns.shelf.domain.model.ProductDraft
 import com.mns.shelf.domain.model.RefreshResult
 import com.mns.shelf.domain.model.StockAdjustmentResult
+import com.mns.shelf.testing.RecordingLogger
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
@@ -36,6 +38,7 @@ class OfflineFirstProductRepositoryTest {
     private lateinit var repository: OfflineFirstProductRepository
     private val dispatcher = StandardTestDispatcher()
     private val json = Json { ignoreUnknownKeys = true }
+    private val logger = RecordingLogger()
 
     @Before
     fun setUp() {
@@ -49,7 +52,7 @@ class OfflineFirstProductRepositoryTest {
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
             .create(ProductApi::class.java)
-        repository = OfflineFirstProductRepository(api, database.productDao(), dispatcher)
+        repository = OfflineFirstProductRepository(api, database.productDao(), dispatcher, logger)
     }
 
     @After
@@ -85,6 +88,8 @@ class OfflineFirstProductRepositoryTest {
 
         server.enqueue(MockResponse().setResponseCode(500))
         assertThat(repository.refresh()).isEqualTo(RefreshResult.Failure(AppError.SERVER))
+        assertThat(logger.entries.last().level).isEqualTo(LogLevel.ERROR)
+        assertThat(logger.events.map { it.first }).contains("catalog_synced")
 
         repository.observeProducts().test {
             assertThat(awaitItem().map { it.id }).containsExactly("1")

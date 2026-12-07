@@ -58,6 +58,7 @@ import com.mns.shelf.designsystem.text.ShinyText
 import com.mns.shelf.domain.model.AppError
 import com.mns.shelf.domain.model.Product
 import com.mns.shelf.ui.components.ProductCard
+import com.mns.shelf.ui.components.categoryLabel
 import com.mns.shelf.ui.components.messageRes
 
 @Composable
@@ -210,7 +211,7 @@ private fun CategoryRow(categories: List<String>, selected: String?, onClick: (S
     ) {
         items(categories, key = { it }) { category ->
             MnsChip(
-                label = category,
+                label = categoryLabel(category),
                 selected = category == selected,
                 onClick = { onClick(category) },
                 modifier = Modifier.animateItem(),
@@ -236,7 +237,7 @@ private fun ProductList(
         ),
         verticalArrangement = Arrangement.spacedBy(MnsTheme.spacing.md),
     ) {
-        itemsIndexed(products, key = { _, product -> product.id }) { index, product ->
+        itemsIndexed(products, key = { _, (id) -> id }) { index, product ->
             ProductCard(
                 product = product,
                 origin = "catalog",

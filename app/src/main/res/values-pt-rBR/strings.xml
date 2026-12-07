@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_catalog">Catálogo</string>
+    <string name="nav_favorites">Favoritos</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="catalog_greeting">Escolhas fresquinhas, sincronizadas para você</string>
+    <string name="catalog_tagline">Catálogo offline-first · puxe para atualizar</string>
+    <string name="catalog_search_placeholder">Buscar produtos</string>
+    <string name="catalog_empty_title">Nada encontrado</string>
+    <string name="catalog_empty_description">Tente outro termo ou categoria.</string>
+    <string name="catalog_offline_title">Você está offline</string>
+    <string name="catalog_offline_message">Mostrando produtos salvos neste aparelho.</string>
+    <string name="catalog_retry">Tentar novamente</string>
+    <string name="catalog_error_title">Não foi possível carregar os produtos</string>
+    <string name="catalog_new_product">Novo produto</string>
+    <string name="product_favorite">Favoritar %1$s</string>
+    <string name="product_out_of_stock">Sem estoque</string>
+    <string name="product_add_favorite">Adicionar aos favoritos</string>
+    <string name="product_remove_favorite">Remover dos favoritos</string>
+    <string name="product_not_found">Este produto não está mais disponível.</string>
+    <string name="product_about">Sobre este produto</string>
+    <string name="product_no_description">Ainda sem descrição.</string>
+    <string name="product_local">Local</string>
+    <string name="category_bakery">Padaria</string>
+    <string name="category_dairy">Laticínios</string>
+    <string name="category_drinks">Bebidas</string>
+    <string name="category_produce">Hortifrúti</string>
+    <string name="category_snacks">Petiscos</string>
+    <string name="favorites_title">Favoritos</string>
+    <string name="favorites_empty_title">Nenhum favorito ainda</string>
+    <string name="favorites_empty_description">Toque no coração de um produto para guardá-lo aqui, mesmo offline.</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_palette">Paleta do tema</string>
+    <string name="settings_palette_indigo">Índigo</string>
+    <string name="settings_palette_mono">Mono</string>
+    <string name="settings_palette_pastel">Pastel</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_mode_system">Sistema</string>
+    <string name="settings_mode_light">Claro</string>
+    <string name="settings_mode_dark">Escuro</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_description">O app segue o idioma escolhido para ele nas configurações do aparelho, sem mudar o resto do sistema.</string>
+    <string name="settings_language_open">Abrir idioma do app</string>
+    <string name="settings_developer">Desenvolvedor</string>
+    <string name="settings_simulate_offline">Simular offline</string>
+    <string name="settings_simulate_offline_description">Toda requisição falha com erro de rede para você ver os estados de cache e erro.</string>
+    <string name="settings_stack">Stack</string>
+    <string name="error_network">Sem conexão. Verifique sua rede e tente novamente.</string>
+    <string name="error_server">O servidor retornou uma resposta inesperada.</string>
+    <string name="error_unknown">Algo deu errado. Tente novamente.</string>
+    <string name="form_title">Novo produto</string>
+    <string name="form_icon">Ícone</string>
+    <string name="form_name">Nome</string>
+    <string name="form_name_placeholder">ex.: Fatia de melancia</string>
+    <string name="form_category">Categoria</string>
+    <string name="form_price">Preço</string>
+    <string name="form_initial_stock">Estoque inicial</string>
+    <string name="form_description">Descrição</string>
+    <string name="form_description_placeholder">O que torna este produto especial?</string>
+    <string name="form_save">Salvar produto</string>
+    <string name="form_preview_name">Nome do produto</string>
+    <string name="form_preview_category">Sem categoria</string>
+    <string name="form_error_required">%1$s é obrigatório</string>
+    <string name="form_error_too_long">Este texto é muito longo</string>
+    <string name="form_error_positive">O preço deve ser maior que zero</string>
+    <string name="inventory_title">Estoque</string>
+    <string name="inventory_units">unidades</string>
+    <string name="inventory_remove_one">Remover uma unidade</string>
+    <string name="inventory_add_one">Adicionar uma unidade</string>
+    <string name="inventory_restock">Repor +10</string>
+    <string name="inventory_history">Movimentações recentes</string>
+    <string name="inventory_history_empty">Nenhuma movimentação ainda</string>
+    <string name="inventory_entry">Entrada</string>
+    <string name="inventory_exit">Saída</string>
+    <plurals name="product_in_stock">
+        <item quantity="one">%1$d em estoque</item>
+        <item quantity="other">%1$d em estoque</item>
+    </plurals>
+    <plurals name="product_low_stock">
+        <item quantity="one">Só resta %1$d</item>
+        <item quantity="other">Só restam %1$d</item>
+    </plurals>
+    <plurals name="favorites_count">
+        <item quantity="one">%1$d item salvo</item>
+        <item quantity="other">%1$d itens salvos</item>
+    </plurals>
+    <plurals name="inventory_insufficient">
+        <item quantity="one">Só há %1$d unidade disponível</item>
+        <item quantity="other">Só há %1$d unidades disponíveis</item>
+    </plurals>
+    <plurals name="form_error_too_short">
+        <item quantity="one">Use pelo menos %1$d caractere</item>
+        <item quantity="other">Use pelo menos %1$d caracteres</item>
+    </plurals>
+</resources>

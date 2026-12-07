@@ -135,7 +135,7 @@ private fun MovementRow(movement: StockMovement) {
                 status = if (isEntry) MnsStatus.SUCCESS else MnsStatus.DANGER,
             )
             MnsText(
-                text = if (isEntry) "+${movement.delta}" else movement.delta.toString(),
+                text = stringResource(R.string.inventory_delta, movement.delta),
                 style = MnsTheme.typography.titleSmall,
                 color = if (isEntry) MnsTheme.colors.success else MnsTheme.colors.danger,
             )
