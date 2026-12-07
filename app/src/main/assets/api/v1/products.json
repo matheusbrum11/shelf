@@ -1,0 +1,202 @@
+{
+  "products": [
+    {
+      "id": "p-001",
+      "name": "Hass Avocado",
+      "description": "Creamy, buttery avocados picked at peak ripeness. Perfect for toast, salads and guacamole.",
+      "category": "Produce",
+      "price_cents": 1290,
+      "rating": 4.8,
+      "stock": 24,
+      "emoji": "🥑",
+      "tint": "#7BC47F"
+    },
+    {
+      "id": "p-002",
+      "name": "Gala Apples",
+      "description": "Crisp and sweet apples sold by the kilo, sourced from local orchards.",
+      "category": "Produce",
+      "price_cents": 899,
+      "rating": 4.5,
+      "stock": 40,
+      "emoji": "🍎",
+      "tint": "#F2726F"
+    },
+    {
+      "id": "p-003",
+      "name": "Organic Bananas",
+      "description": "Naturally sweet bananas, great for smoothies and quick snacks.",
+      "category": "Produce",
+      "price_cents": 649,
+      "rating": 4.6,
+      "stock": 3,
+      "emoji": "🍌",
+      "tint": "#F7D35C"
+    },
+    {
+      "id": "p-004",
+      "name": "Strawberries",
+      "description": "Juicy red strawberries in a 250g box. Wash just before eating.",
+      "category": "Produce",
+      "price_cents": 1190,
+      "rating": 4.7,
+      "stock": 12,
+      "emoji": "🍓",
+      "tint": "#F45B7A"
+    },
+    {
+      "id": "p-005",
+      "name": "Sourdough Loaf",
+      "description": "Slow fermented sourdough with a crackly crust and an open crumb.",
+      "category": "Bakery",
+      "price_cents": 1890,
+      "rating": 4.9,
+      "stock": 8,
+      "emoji": "🍞",
+      "tint": "#D9A066"
+    },
+    {
+      "id": "p-006",
+      "name": "Butter Croissant",
+      "description": "Flaky, golden croissants baked every morning with real butter.",
+      "category": "Bakery",
+      "price_cents": 790,
+      "rating": 4.7,
+      "stock": 0,
+      "emoji": "🥐",
+      "tint": "#E8B86D"
+    },
+    {
+      "id": "p-007",
+      "name": "Chocolate Cookie",
+      "description": "Chewy cookie loaded with dark chocolate chunks.",
+      "category": "Bakery",
+      "price_cents": 550,
+      "rating": 4.4,
+      "stock": 30,
+      "emoji": "🍪",
+      "tint": "#B07A4F"
+    },
+    {
+      "id": "p-008",
+      "name": "Whole Milk",
+      "description": "Fresh pasteurized whole milk, one liter.",
+      "category": "Dairy",
+      "price_cents": 599,
+      "rating": 4.3,
+      "stock": 50,
+      "emoji": "🥛",
+      "tint": "#9EC5E8"
+    },
+    {
+      "id": "p-009",
+      "name": "Aged Cheddar",
+      "description": "Sharp cheddar aged for twelve months. Pairs well with apples.",
+      "category": "Dairy",
+      "price_cents": 2490,
+      "rating": 4.8,
+      "stock": 6,
+      "emoji": "🧀",
+      "tint": "#F5C451"
+    },
+    {
+      "id": "p-010",
+      "name": "Greek Yogurt",
+      "description": "Thick and tangy yogurt with 10g of protein per serving.",
+      "category": "Dairy",
+      "price_cents": 849,
+      "rating": 4.5,
+      "stock": 18,
+      "emoji": "🥣",
+      "tint": "#C9B8F0"
+    },
+    {
+      "id": "p-011",
+      "name": "Cold Brew Coffee",
+      "description": "Smooth cold brew steeped for 18 hours. Ready to drink.",
+      "category": "Drinks",
+      "price_cents": 1490,
+      "rating": 4.6,
+      "stock": 15,
+      "emoji": "🧋",
+      "tint": "#8C6A5D"
+    },
+    {
+      "id": "p-012",
+      "name": "Orange Juice",
+      "description": "Freshly squeezed orange juice with no added sugar.",
+      "category": "Drinks",
+      "price_cents": 1090,
+      "rating": 4.4,
+      "stock": 2,
+      "emoji": "🧃",
+      "tint": "#FFA94D"
+    },
+    {
+      "id": "p-013",
+      "name": "Sparkling Water",
+      "description": "Lightly carbonated mineral water, 500ml.",
+      "category": "Drinks",
+      "price_cents": 399,
+      "rating": 4.1,
+      "stock": 80,
+      "emoji": "💧",
+      "tint": "#74C0FC"
+    },
+    {
+      "id": "p-014",
+      "name": "Green Tea",
+      "description": "Japanese sencha green tea, 20 sachets.",
+      "category": "Drinks",
+      "price_cents": 1590,
+      "rating": 4.5,
+      "stock": 22,
+      "emoji": "🍵",
+      "tint": "#8CC084"
+    },
+    {
+      "id": "p-015",
+      "name": "Dark Chocolate",
+      "description": "70% cacao dark chocolate bar with sea salt.",
+      "category": "Snacks",
+      "price_cents": 1290,
+      "rating": 4.9,
+      "stock": 14,
+      "emoji": "🍫",
+      "tint": "#7A4E3A"
+    },
+    {
+      "id": "p-016",
+      "name": "Popcorn",
+      "description": "Air popped popcorn lightly seasoned with olive oil.",
+      "category": "Snacks",
+      "price_cents": 690,
+      "rating": 4.2,
+      "stock": 35,
+      "emoji": "🍿",
+      "tint": "#F4D58D"
+    },
+    {
+      "id": "p-017",
+      "name": "Mixed Nuts",
+      "description": "Roasted almonds, cashews and walnuts, 200g.",
+      "category": "Snacks",
+      "price_cents": 2190,
+      "rating": 4.6,
+      "stock": 4,
+      "emoji": "🥜",
+      "tint": "#C69C6D"
+    },
+    {
+      "id": "p-018",
+      "name": "Pretzels",
+      "description": "Crunchy salted pretzels baked to a deep golden brown.",
+      "category": "Snacks",
+      "price_cents": 749,
+      "rating": 4.3,
+      "stock": 27,
+      "emoji": "🥨",
+      "tint": "#C98B4F"
+    }
+  ]
+}

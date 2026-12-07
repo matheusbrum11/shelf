@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/matheusbrum/Library/Application Support/Claude/scratch-workspaces/1eb4d036-da39-4620-b5ad-7a9f2aa9557f/d4925584-aeec-48a8-a27f-1346bb92095a/scratch-2026-12-01-2f7979/core/designsystem/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest14371774729435615934.xml:2:13-83
+INJECTED from /Users/matheusbrum/Library/Application Support/Claude/scratch-workspaces/1eb4d036-da39-4620-b5ad-7a9f2aa9557f/d4925584-aeec-48a8-a27f-1346bb92095a/scratch-2026-12-01-2f7979/core/designsystem/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest14371774729435615934.xml:2:13-83
+	package
+		INJECTED from /Users/matheusbrum/Library/Application Support/Claude/scratch-workspaces/1eb4d036-da39-4620-b5ad-7a9f2aa9557f/d4925584-aeec-48a8-a27f-1346bb92095a/scratch-2026-12-01-2f7979/core/designsystem/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest14371774729435615934.xml
+	xmlns:android
+		ADDED from /Users/matheusbrum/Library/Application Support/Claude/scratch-workspaces/1eb4d036-da39-4620-b5ad-7a9f2aa9557f/d4925584-aeec-48a8-a27f-1346bb92095a/scratch-2026-12-01-2f7979/core/designsystem/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest14371774729435615934.xml:2:23-81
+uses-sdk
+INJECTED from /Users/matheusbrum/Library/Application Support/Claude/scratch-workspaces/1eb4d036-da39-4620-b5ad-7a9f2aa9557f/d4925584-aeec-48a8-a27f-1346bb92095a/scratch-2026-12-01-2f7979/core/designsystem/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest14371774729435615934.xml reason: use-sdk injection requested
+INJECTED from /Users/matheusbrum/Library/Application Support/Claude/scratch-workspaces/1eb4d036-da39-4620-b5ad-7a9f2aa9557f/d4925584-aeec-48a8-a27f-1346bb92095a/scratch-2026-12-01-2f7979/core/designsystem/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest14371774729435615934.xml
+INJECTED from /Users/matheusbrum/Library/Application Support/Claude/scratch-workspaces/1eb4d036-da39-4620-b5ad-7a9f2aa9557f/d4925584-aeec-48a8-a27f-1346bb92095a/scratch-2026-12-01-2f7979/core/designsystem/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest14371774729435615934.xml
+	android:targetSdkVersion
+		INJECTED from /Users/matheusbrum/Library/Application Support/Claude/scratch-workspaces/1eb4d036-da39-4620-b5ad-7a9f2aa9557f/d4925584-aeec-48a8-a27f-1346bb92095a/scratch-2026-12-01-2f7979/core/designsystem/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest14371774729435615934.xml
+	android:minSdkVersion
+		INJECTED from /Users/matheusbrum/Library/Application Support/Claude/scratch-workspaces/1eb4d036-da39-4620-b5ad-7a9f2aa9557f/d4925584-aeec-48a8-a27f-1346bb92095a/scratch-2026-12-01-2f7979/core/designsystem/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest14371774729435615934.xml
