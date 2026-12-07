@@ -1,6 +1,6 @@
 # Shelf
 
-App de demonstração para o processo seletivo: um catálogo de varejo offline-first construído com Jetpack Compose e o [MNS Design System](https://github.com/matheusbrum11/mns-design-system) publicado no Maven Central (`io.github.matheusbrum11:mns-design-system:0.1.0`).
+Um catálogo de varejo offline-first construído com Jetpack Compose e o [MNS Design System](https://github.com/matheusbrum11/mns-design-system) publicado no Maven Central (`io.github.matheusbrum11:mns-design-system:0.1.0`).
 
 ## Rodando o projeto
 
